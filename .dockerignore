@@ -1,0 +1,45 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+LICENSE
+
+# CI/CD
+.github
+cloudbuild.yaml
+
+# Docker
+.dockerignore
+docker-compose.yml
+Dockerfile
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test data
+test/
+tests/
+*.test.js
+
+# Logs
+*.log
+logs/
+
+# Node modules (if any local tooling)
+node_modules/

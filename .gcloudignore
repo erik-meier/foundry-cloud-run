@@ -1,0 +1,69 @@
+# Git and version control
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!README.md
+LICENSE
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Docker development files
+docker-compose.yml
+.dockerignore
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Node modules (if any local tooling exists)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Python virtual environments (if any scripts exist)
+venv/
+env/
+.venv/
+*.pyc
+__pycache__/
+
+# Test data and coverage
+test/
+tests/
+coverage/
+*.test.js
+*.test.ts
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Foundry data (shouldn't be in repo)
+data/
+foundry/
+
+# Build artifacts
+dist/
+build/
+*.tar
+*.tar.gz
+*.zip
+
+# Temporary files
+tmp/
+temp/
+*.tmp

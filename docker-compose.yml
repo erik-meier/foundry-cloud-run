@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  foundry:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: foundry-vtt
+    ports:
+      - "30000:8080"
+    env_file:
+      - .env
+    environment:
+      - FOUNDRY_PORT=8080
+      - FOUNDRY_HOSTNAME=${FOUNDRY_HOSTNAME:-localhost}
+      - FOUNDRY_PROXY_SSL=${FOUNDRY_PROXY_SSL:-false}
+    volumes:
+      # Mount local data directory for persistence
+      - ./data:/foundry/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/foundry/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    # Resource limits (similar to Cloud Run)
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 512M
+
+volumes:
+  foundry-data:
+    driver: local
